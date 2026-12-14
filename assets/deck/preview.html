@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deck preview</title>
+<style>
+  html, body { margin: 0; background: #2A2F2C; }
+  .stage { width: 1920px; height: 1080px; position: relative; overflow: hidden; }
+  .stage > section { width: 1920px; height: 1080px; box-sizing: border-box; position: relative; overflow: hidden; margin: 0; }
+  .list { display: flex; flex-direction: column; gap: 24px; padding: 24px; align-items: center; }
+  .list .frame { width: 960px; height: 540px; overflow: hidden; border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+  .list .frame .stage { transform: scale(.5); transform-origin: 0 0; }
+  .label { color: #D9E2DC; font: 14px system-ui, sans-serif; width: 960px; }
+  x-shape, x-icon { display: block; }
+  x-icon { width: 48px; height: 48px; border-radius: 50%; background: currentColor; opacity: .35; }
+  x-shape[kind="ellipse"] { border-radius: 50%; }
+  x-shape[kind="rounded"] { border-radius: 24px; }
+  aside { display: none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// Local QA preview only: approximates the Slides renderer (custom x-* elements are stand-ins).
+const params = new URLSearchParams(location.search);
+const one = params.get("slide");
+const fixAssets = (html) => html.replace(/src="ASSET:([^"]+)"/g, (_, p) => `src="../${p}"`);
+async function load() {
+  const deck = await (await fetch("project/deck.json", { cache: "no-store" })).json();
+  for (const face of Object.values(deck.faces || {})) {
+    if (face.href) { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = face.href; document.head.appendChild(l); }
+  }
+  const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "project/deck.css?" + Date.now(); document.head.appendChild(css);
+  const ids = one ? [one] : deck.order || [];
+  const root = document.getElementById("root");
+  if (!one) root.className = "list";
+  for (const [i, id] of ids.entries()) {
+    const res = await fetch(`project/slides/${id}.html`, { cache: "no-store" });
+    const html = res.ok ? fixAssets(await res.text()) : `<section style="background:#fdd;padding:128px"><p style="font-size:48px">Missing slide ${id}</p></section>`;
+    const stage = document.createElement("div"); stage.className = "stage"; stage.innerHTML = html;
+    if (one) { root.appendChild(stage); continue; }
+    const label = document.createElement("div"); label.className = "label"; label.textContent = `${i + 1}. ${id}`;
+    const frame = document.createElement("div"); frame.className = "frame"; frame.appendChild(stage);
+    root.append(label, frame);
+  }
+  await document.fonts.ready;
+  document.body.dataset.ready = "1";
+}
+load();
+</script>
+</body>
+</html>

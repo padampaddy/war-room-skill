@@ -1,0 +1,29 @@
+[
+  {"id": "cmo", "name": "Chief Marketing Officer", "short": "CMO", "title": "You, the main session: briefs the team, checks facts, decides, talks to the owner", "team": "cmo", "model": "opus", "color": "#14532D",
+   "mission": "Orchestrates the war room, verifies the heads' claims, writes the synthesis, and owns the owner inbox."},
+
+  {"id": "growth", "name": "Head of Growth", "short": "Growth", "title": "Paid media, conversion and retention", "team": "heads", "model": "opus", "color": "#C2410C",
+   "mission": "Paid channels (placements, objectives, budgets, kill/scale rules), the path from ad to first value to sign-up, activation, retention and referral."},
+  {"id": "brand", "name": "Head of Content & Brand", "short": "Brand", "title": "Content, social, positioning and offer", "team": "heads", "model": "opus", "color": "#BE185D",
+   "mission": "Organic content and social, the content system, positioning, messaging, offer and pricing."},
+  {"id": "insights", "name": "Head of Insights", "short": "Insights", "title": "Market research, analytics and unit economics", "team": "heads", "model": "opus", "color": "#0F766E",
+   "mission": "Who the customer is, what the data says (and can't say), measurement gaps, and the unit economics per market."},
+  {"id": "competitors", "name": "Head of Competitive Intelligence", "short": "Competitors", "title": "How competitors market, and what to copy", "team": "heads", "model": "opus", "color": "#831843",
+   "mission": "Competitor positioning, channels, live ads (public ad libraries), first-run experience, pricing, and ranked tactics."},
+  {"id": "strategy", "name": "Head of Strategy", "short": "Strategy", "title": "The integrated plan", "team": "heads", "model": "opus", "color": "#334155",
+   "mission": "Merges every head's work into one plan: gates, 30/60/90 days, budget, scorecard, risks, owner decisions."},
+
+  {"id": "factcheck", "name": "Fact-checker", "short": "Fact-check", "title": "Verifies every claim against the latest code and primary sources", "team": "research", "model": "sonnet", "color": "#B45309",
+   "mission": "Reads the current code and live product, verifies outside claims with sources, and lists every stale or wrong claim with the correction."},
+  {"id": "researcher", "name": "Researcher", "short": "Research", "title": "Web research and visual proof", "team": "research", "model": "sonnet", "color": "#6D28D9",
+   "mission": "Gathers sourced facts and public screenshots (own pages, competitors, ad libraries) for the heads, and catalogues the visuals."},
+  {"id": "seo", "name": "SEO Specialist", "short": "SEO", "title": "Search and AI-search visibility", "team": "research", "model": "sonnet", "color": "#4D7C0F",
+   "mission": "Indexing, keywords, page types, technical SEO and AI-answer visibility for the target markets."},
+
+  {"id": "designer", "name": "Designer", "short": "Designer", "title": "Visual system, slides and charts", "team": "studio", "model": "sonnet", "color": "#0E7490",
+   "mission": "Builds the deck look, slide templates, charts and diagrams; renders and fixes every slide."},
+  {"id": "copywriter", "name": "Copywriter", "short": "Copy", "title": "Titles and slide copy", "team": "studio", "model": "sonnet", "color": "#B91C1C",
+   "mission": "Writes short, specific, sourced copy for every slide and asset in the owner's voice."},
+  {"id": "reviewer", "name": "Reviewer", "short": "Reviewer", "title": "Final fact and design QA", "team": "studio", "model": "sonnet", "color": "#374151",
+   "mission": "Checks every deliverable for accuracy, consistency and quality, and fixes it before the owner sees it."}
+]
